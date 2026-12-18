@@ -19,6 +19,18 @@ test('renamed housing post preserves query strings and supports padded dates', a
   }
 });
 
+test('dated and undated Universal Heirloom links go straight to the current article', async () => {
+  const oldSlug = 'universal-heirloom-what-if-everything-you-touched-was-made-to-last';
+  const destination = '/blog/what-if-everything-you-touched-was-made-to-last';
+  await check(`/notes/2024/12/22/${oldSlug}`, destination);
+  await check(`/notes/${oldSlug}?ref=archive`, `${destination}?ref=archive`);
+});
+
+test('numbered and auto-generated Squarespace links resolve to the original posts', async () => {
+  await check('/notes/2019/3/7/002-feedback-loops-of-thought', '/blog/feedback-loops-of-thought-power');
+  await check('/notes/2020/3/10/rroyd8gwcp76u3yr7obgcyisl0145v', '/blog/the-pandemic-imperative');
+});
+
 test('every generated redirect has a real target and resolves through Next', async () => {
   for (const rule of getLegacyBlogRedirects()) {
     const source = rule.source.replace(':year(\\d{4})/:month(\\d{1,2})/:day(\\d{1,2})', '2020/1/2');
