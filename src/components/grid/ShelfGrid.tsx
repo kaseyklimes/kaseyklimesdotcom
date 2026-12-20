@@ -17,27 +17,47 @@ function ShelfGridItem({ item, index, columns }: { item: ContentMeta; index: num
     setImageLoaded(true);
   };
 
-  return (
-    <Link href={`/shelf/${item.slug}`} className="block" data-grid-category="shelf" data-grid-slug={item.slug} data-analytics-card="true" data-analytics-stars={item.stars} data-analytics-columns={columns} data-analytics-span={1} data-analytics-content={item.analyticsContentRevision} data-analytics-thumbnail={item.analyticsHeroRevision}>
-      <div>
-        {item.heroImage && (
-          <div className="relative w-full mb-2 image-container">
-            <Image
-              src={item.heroImage}
-              alt={`${item.title}${item.description ? ` - ${item.description}` : ''}`}
-              width={item.imageDimensions?.width ?? 1200}
-              height={item.imageDimensions?.height ?? 800}
-              className={`w-full h-auto ${imageLoaded ? 'loaded' : ''}`}
-              sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
-              onLoad={handleImageLoad}
-              priority={index < 4}
-              loading={index < 4 ? "eager" : "lazy"}
-              placeholder="blur"
-              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
-            />
-          </div>
-        )}
-      </div>
+  const analytics = {
+    'data-grid-category': 'shelf',
+    'data-grid-slug': item.slug,
+    'data-analytics-card': 'true',
+    'data-analytics-stars': item.stars,
+    'data-analytics-columns': columns,
+    'data-analytics-span': 1,
+    'data-analytics-content': item.analyticsContentRevision,
+    'data-analytics-thumbnail': item.analyticsHeroRevision,
+  };
+
+  const cover = (
+    <div>
+      {item.heroImage && (
+        <div className="relative w-full mb-2 image-container">
+          <Image
+            src={item.heroImage}
+            alt={`${item.title}${item.description ? ` - ${item.description}` : ''}`}
+            width={item.imageDimensions?.width ?? 1200}
+            height={item.imageDimensions?.height ?? 800}
+            className={`w-full h-auto ${imageLoaded ? 'loaded' : ''}`}
+            sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
+            onLoad={handleImageLoad}
+            priority={index < 4}
+            loading={index < 4 ? "eager" : "lazy"}
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
+          />
+        </div>
+      )}
+    </div>
+  );
+
+  // Shelf items with a click-through open the work itself (album, full text, film) in a new tab.
+  return item.clickThroughUrl ? (
+    <a href={item.clickThroughUrl} target="_blank" rel="noopener noreferrer" className="block" {...analytics}>
+      {cover}
+    </a>
+  ) : (
+    <Link href={`/shelf/${item.slug}`} className="block" {...analytics}>
+      {cover}
     </Link>
   );
 }
