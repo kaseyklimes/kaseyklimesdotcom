@@ -2,7 +2,7 @@ import { ContentMeta } from '@/types/content';
 
 export const SHELF_ALBUM_SLUGS = new Set([
   'alopecia', 'ambient-1', 'animalcollective', 'getz-gilberto',
-  'glowpt2', 'kid-a', 'neutral-milk-hotel', 'you-forgot-it-in-people',
+  'glowpt2', 'illinois', 'kid-a', 'neutral-milk-hotel', 'yankee-hotel-foxtrot', 'you-forgot-it-in-people',
 ]);
 
 export const SHELF_COLUMN_GAP = 24;
@@ -25,14 +25,21 @@ export function orderShelfItems(items: readonly ContentMeta[], columnCount: numb
   while (pool.length) {
     const column = ordered.length % columnCount;
     const top = heights[column];
-    const pick = pool.findIndex(item => {
-      if (!SHELF_ALBUM_SLUGS.has(item.slug)) return true;
+    const albumFits = (item: ContentMeta) => {
       if (lastIsAlbum[column]) return false;
       const bottom = top + heightOf(item);
       return !albums.some(album => Math.abs(album.column - column) === 1
         && top < album.bottom + SHELF_COLUMN_GAP
         && bottom + SHELF_COLUMN_GAP > album.top);
-    });
+    };
+    let pick = pool.findIndex(item => !SHELF_ALBUM_SLUGS.has(item.slug) || albumFits(item));
+    // Albums that sort last would end up stacked once the other items run out, so when too few
+    // separating items remain for every column, place an album as soon as one fits.
+    const albumsLeft = pool.filter(item => SHELF_ALBUM_SLUGS.has(item.slug)).length;
+    if (ordered.length > 0 && albumsLeft * columnCount > pool.length - albumsLeft) {
+      const album = pool.findIndex(item => SHELF_ALBUM_SLUGS.has(item.slug) && albumFits(item));
+      if (album >= 0) pick = album;
+    }
 
     // Preserve all content if future additions leave no separating item available.
     const [item] = pool.splice(pick < 0 ? 0 : pick, 1);
