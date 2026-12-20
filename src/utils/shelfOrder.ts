@@ -7,7 +7,7 @@ export const SHELF_ALBUM_SLUGS = new Set([
 
 export const SHELF_FILM_SLUGS = new Set([
   'big-lebowski', 'breaking-bad', 'centuryoftheself', 'inglourious-basterds', 'koyaanisqatsi', 'monkey-man',
-  'mother-of-all-demos', 'scavengers', 'serpico', 'synecdoche-new-york', 'triangle-of-sadness',
+  'mother-of-all-demos', 'one-flew-over-the-cuckoos-nest', 'scavengers', 'synecdoche-new-york', 'triangle-of-sadness',
 ]);
 
 // Lighter entertainment that should sit toward the bottom of the shelf, after the rest of its kind.
