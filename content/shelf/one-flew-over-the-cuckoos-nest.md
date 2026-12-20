@@ -1,10 +1,10 @@
 ---
 title: "One Flew Over the Cuckoo's Nest"
 category: "shelf"
-date: "1975"
-location: "Miloš Forman"
+date: "1962"
+location: "Ken Kesey"
 stars: 1
-heroImage: "/images/one-flew-over-the-cuckoos-nest.jpg"
-clickThroughUrl: "https://tv.apple.com/us/movie/one-flew-over-the-cuckoos-nest/umc.cmc.4hu7kevesky7vaq64ldw3ebvs"
+heroImage: "/images/one-flew-over-the-cuckoos-nest-penguin.jpg"
+clickThroughUrl: "https://bookshop.org/p/books/one-flew-over-the-cuckoo-s-nest-penguin-orange-collection-ken-kesey/18919933"
 tags: ["shelf"]
 ---
